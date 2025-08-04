@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" /><meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Anshika’s Digital Library</title>
+<style>
+  body{margin:0;padding:0;font-family:'Segoe UI',sans-serif;background:#fbeef2;color:#333;overflow-x:hidden;}
+  header{text-align:center;padding:40px 20px;}
+  h1{color:#e74c78;font-size:3em;}
+  .subtitle{font-size:1.2em;color:#555;}
+  .special-date{background:#e74c78;color:#fff;padding:5px 14px;border-radius:20px;margin:6px;display:inline-block;font-weight:600;}
+  .floating-heart{position:fixed;bottom:-50px;font-size:24px;opacity:0;animation:floating 12s linear infinite;z-index:1;}
+  .floating-heart:nth-child(1){left:10%;animation-delay:2s;}
+  .floating-heart:nth-child(2){left:30%;animation-delay:4s;}
+  .floating-heart:nth-child(3){left:50%;animation-delay:1s;}
+  .floating-heart:nth-child(4){left:70%;animation-delay:3s;}
+  @keyframes floating{0%{bottom:-50px;opacity:0;}10%{opacity:1;}50%{bottom:80vh;}90%{opacity:0;}100%{bottom:100vh;}}
+  .library{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:20px;padding:20px;}
+  .book{background:#fff;border-radius:12px;overflow:hidden;cursor:pointer;box-shadow:0 4px 12px rgba(0,0,0,0.1);transition:transform .3s;}
+  .book:hover{transform:translateY(-6px);box-shadow:0 10px 20px rgba(0,0,0,0.15);}
+  .book-cover{height:180px;background-size:cover;background-position:center;}
+  .book-title{padding:16px;text-align:center;}
+  .special-message,.proposal{display:none;margin:20px;padding:30px;background:#fff;border-radius:15px;box-shadow:0 4px 15px rgba(0,0,0,0.1);position:relative;}
+  .sparkle{position:absolute;top:0;left:0;width:100%;height:100%;pointer-events:none;background:url('https://i.imgur.com/O3GDpXE.png') center/contain no-repeat;opacity:0;animation:sparkle 1s ease;}
+  @keyframes sparkle{0%{opacity:0;}30%{opacity:1;}100%{opacity:0;}}
+  .proposal{background:linear-gradient(135deg,#e74c78,#f9a1c1);color:#fff;text-align:center;}
+  .proposal h2{font-size:2.4em;margin-bottom:16px;}
+  .yes-btn,.no-btn{padding:12px 28px;margin:10px;border:none;border-radius:40px;font-size:1.2em;cursor:pointer;transition:transform .2s;}
+  .yes-btn{background:#4caf50;color:#fff;} .yes-btn:hover{transform:scale(1.05);}
+  .no-btn{background:#f44336;color:#fff;}
+  .gallery{display:flex;overflow-x:auto;margin:20px;padding-bottom:10px;}
+  .gallery img{height:140px;border-radius:12px;margin-right:10px;}
+  audio{display:none;}
+</style>
+</head>
+<body>
+<header>
+  <h1>Anshika’s Digital Library</h1>
+  <div class="subtitle">Every chapter of our love</div>
+  <div class="special-date">Met on Snapchat – Feb 2025</div>
+  <div class="special-date">She said “I love you” – 10/06/2025 at 3:23 PM</div>
+  <div class="special-date">Your 18th Birthday – 04/08/2025</div>
+</header>
+
+<!-- floating hearts -->
+<div class="floating-heart">❤️</div>
+<div class="floating-heart">💕</div>
+<div class="floating-heart">❤️</div>
+<div class="floating-heart">💕</div>
+
+<div class="library">
+  <div class="book" onclick="showMessage(1)">
+    <div class="book-cover" style="background:url('https://source.unsplash.com/random/300x200/?snapchat') center/cover"></div>
+    <div class="book-title"><h3>First Chat on Snapchat</h3></div>
+  </div>
+  <div class="book" onclick="showMessage(2)">
+    <div class="book-cover" style="background:url('https://source.unsplash.com/random/300x200/?acceptance,love') center/cover"></div>
+    <div class="book-title"><h3>The Day You Accepted Me</h3></div>
+  </div>
+  <div class="book" onclick="showMessage(3)">
+    <div class="book-cover" style="background:url('https://source.unsplash.com/random/300x200/?smile') center/cover"></div>
+    <div class="book-title"><h3>Your Beautiful Smile</h3></div>
+  </div>
+  <div class="book" onclick="showMessage(4)">
+    <div class="book-cover" style="background:url('https://source.unsplash.com/random/300x200/?romance') center/cover"></div>
+    <div class="book-title"><h3>The “I Love You” Moment</h3></div>
+  </div>
+  <div class="book" onclick="showMessage(5)">
+    <div class="book-cover" style="background:url('https://source.unsplash.com/random/300x200/?kindness') center/cover"></div>
+    <div class="book-title"><h3>Your Caring Heart</h3></div>
+  </div>
+  <div class="book" onclick="showMessage(6)">
+    <div class="book-cover" style="background:url('https://source.unsplash.com/random/300x200/?future') center/cover"></div>
+    <div class="book-title"><h3>Our Future Together</h3></div>
+  </div>
+  <div class="book" onclick="showProposal()">
+    <div class="book-cover" style="background:url('https://source.unsplash.com/random/300x200/?ring') center/cover"></div>
+    <div class="book-title"><h3>A Special Question…</h3></div>
+  </div>
+</div>
+
+<div class="special-message" id="specialMessage">
+  <div class="sparkle"></div>
+  <h2 id="messageTitle"></h2>
+  <p id="messageContent"></p>
+  <button onclick="hideMessage()">Close</button>
+</div>
+
+<div class="gallery">
+  <!-- Add your own photo URLs here -->
+  
+</div>
+
+<div class="proposal" id="proposal">
+  <h2>Anshika Chetwani</h2>
+  <p>You said “I love you” on June 10, 2025 at 3:23 PM. From then on, my life transformed.</p>
+  <p>I want to spend every day with you—will you marry me and be mine forever?</p>
+  <button class="yes-btn" onclick="answerYes()">YES!</button>
+  <button class="no-btn" onclick="answerNo()">Not Yet</button>
+</div>
+
+<audio id="bgm" loop>
+  <!-- Replace with your romantic audio URL -->
+  <source src="https://www.bensound.com/bensound-music/bensound-romantic.mp3" type="audio/mpeg">
+</audio>
+
+<script src="https://cdn.jsdelivr.net/npm/js-confetti@latest/dist/js-confetti.browser.js"></script>
+<script>
+  const messages = [
+    { title:"First Chat on Snapchat", content:"It all began in February 2025 when we messaged on Snapchat. That conversation sparked a love story." },
+    { title:"The Day You Accepted Me", content:"From the moment you accepted me, I felt complete. You made my world brighter." },
+    { title:"Your Beautiful Smile", content:"Your smile heals my heart, inspires my soul, and brightens every day." },
+    { title:"The “I Love You” Moment", content:"June 10, 2025 at 3:23 PM — the exact moment you said those words and changed everything." },
+    { title:"Your Caring Heart", content:"Your kindness and compassion make me fall in love with you more each day." },
+    { title:"Our Future Together", content:"I can't wait to build a future of love, dreams, and happiness with you." }
+  ];
+  function showMessage(i){
+    const msg = messages[i-1];
+    document.getElementById('messageTitle').textContent = msg.title;
+    document.getElementById('messageContent').textContent = msg.content;
+    document.getElementById('specialMessage').style.display='block';
+    document.querySelector('#specialMessage .sparkle').classList.add(''); // trigger CSS
+    document.getElementById('proposal').style.display='none';
+  }
+  function hideMessage(){
+    document.getElementById('specialMessage').style.display='none';
+  }
+  function showProposal(){
+    document.getElementById('proposal').style.display='block';
+    document.getElementById('specialMessage').style.display='none';
+  }
+  const jsConfetti = new JSConfetti();
+  function answerYes(){
+    jsConfetti.addConfetti({ emojis:['❤️','💍','💕'], confettiNumber:250, emojiSize:50 });
+    setTimeout(()=>{
+      document.getElementById('proposal').innerHTML = `
+        <h2>Thank you, my love!</h2><p>You’ve made me the happiest.</p><div style="font-size:3em;">❤️❤️❤️</div>`;
+    }, 1000);
+  }
+  function answerNo(){
+    alert("I'll wait forever for you. ❤️");
+    document.getElementById('proposal').style.display='none';
+  }
+  window.onload = ()=>{
+    document.getElementById('bgm').play();
+    setTimeout(()=>alert("Welcome, Anshika. This is my heart’s gift. I love you forever."),800);
+  };
+</script>
+</body>
+</html>

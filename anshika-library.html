@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Anshika's Digital Library</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            margin: 0;
+            padding: 0;
+            color: #333;
+            min-height: 100vh;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        
+        header {
+            text-align: center;
+            padding: 40px 0;
+            background: rgba(255, 255, 255, 0.8);
+            border-radius: 15px;
+            margin-bottom: 30px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+        }
+        
+        h1 {
+            color: #ff6b6b;
+            font-size: 3em;
+            margin-bottom: 10px;
+        }
+        
+        .subtitle {
+            color: #666;
+            font-size: 1.2em;
+            margin-bottom: 20px;
+        }
+        
+        .special-date {
+            background-color: #ff6b6b;
+            color: white;
+            padding: 5px 10px;
+            border-radius: 20px;
+            display: inline-block;
+            margin: 10px 0;
+            font-weight: bold;
+        }
+        
+        .library {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 25px;
+            margin-top: 30px;
+        }
+        
+        .book {
+            background: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s, box-shadow 0.3s;
+            cursor: pointer;
+        }
+        
+        .book:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.2);
+        }
+        
+        .book-cover {
+            height: 200px;
+            background-size: cover;
+            background-position: center;
+            position: relative;
+        }
+        
+        .book-title {
+            padding: 20px;
+            text-align: center;
+        }
+        
+        .book-title h3 {
+            margin: 0;
+            color: #333;
+        }
+        
+        .special-message {
+            background: rgba(255, 255, 255, 0.9);
+            padding: 30px;
+            border-radius: 15px;
+            margin-top: 40px;
+            text-align: center;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            display: none;
+        }
+        
+        .proposal {
+            background: linear-gradient(135deg, #ff9a9e 0%, #fad0c4 100%);
+            color: white;
+            padding: 40px;
+            border-radius: 15px;
+            margin-top: 40px;
+            text-align: center;
+            display: none;
+            animation: pulse 2s infinite;
+        }
+        
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.02); }
+            100% { transform: scale(1); }
+        }
+        
+        .proposal h2 {
+            font-size: 2.5em;
+            margin-bottom: 20px;
+        }
+        
+        .proposal p {
+            font-size: 1.2em;
+            margin-bottom: 30px;
+        }
+        
+        .yes-btn, .no-btn {
+            padding: 12px 30px;
+            border: none;
+            border-radius: 50px;
+            font-size: 1.2em;
+            cursor: pointer;
+            margin: 0 10px;
+            transition: all 0.3s;
+        }
+        
+        .yes-btn {
+            background-color: #4CAF50;
+            color: white;
+        }
+        
+        .yes-btn:hover {
+            background-color: #3e8e41;
+            transform: scale(1.05);
+        }
+        
+        .no-btn {
+            background-color: #f44336;
+            color: white;
+        }
+        
+        .no-btn:hover {
+            background-color: #d32f2f;
+        }
+        
+        footer {
+            text-align: center;
+            margin-top: 50px;
+            padding: 20px;
+            color: #666;
+        }
+        
+        .heart {
+            color: #ff6b6b;
+            animation: heartbeat 1.5s infinite;
+        }
+        
+        @keyframes heartbeat {
+            0% { transform: scale(1); }
+            25% { transform: scale(1.1); }
+            50% { transform: scale(1); }
+            75% { transform: scale(1.1); }
+            100% { transform: scale(1); }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Anshika's Digital Library</h1>
+            <div class="subtitle">A collection of memories, moments, and love</div>
+            <div class="special-date">Created for your 18th birthday - 04/08/2025</div>
+            <div class="special-date">First "I Love You" - 10/06/2025 at 3:23 PM</div>
+        </header>
+        
+        <div class="library">
+            <div class="book" onclick="showMessage(1)">
+                <div class="book-cover" style="background-image: url('https://source.unsplash.com/random/300x200/?love,book');"></div>
+                <div class="book-title">
+                    <h3>Our First Meeting</h3>
+                </div>
+            </div>
+            
+            <div class="book" onclick="showMessage(2)">
+                <div class="book-cover" style="background-image: url('https://source.unsplash.com/random/300x200/?smile,memory');"></div>
+                <div class="book-title">
+                    <h3>Your Beautiful Smile</h3>
+                </div>
+            </div>
+            
+            <div class="book" onclick="showMessage(3)">
+                <div class="book-cover" style="background-image: url('https://source.unsplash.com/random/300x200/?heart,love');"></div>
+                <div class="book-title">
+                    <h3>The Day You Said "I Love You"</h3>
+                </div>
+            </div>
+            
+            <div class="book" onclick="showMessage(4)">
+                <div class="book-cover" style="background-image: url('https://source.unsplash.com/random/300x200/?care,kindness');"></div>
+                <div class="book-title">
+                    <h3>Your Caring Heart</h3>
+                </div>
+            </div>
+            
+            <div class="book" onclick="showMessage(5)">
+                <div class="book-cover" style="background-image: url('https://source.unsplash.com/random/300x200/?future,dream');"></div>
+                <div class="book-title">
+                    <h3>Our Future Together</h3>
+                </div>
+            </div>
+            
+            <div class="book" onclick="showProposal()">
+                <div class="book-cover" style="background-image: url('https://source.unsplash.com/random/300x200/?ring,marriage');"></div>
+                <div class="book-title">
+                    <h3>A Special Question...</h3>
+                </div>
+            </div>
+        </div>
+        
+        <div id="specialMessage" class="special-message">
+            <h2 id="messageTitle"></h2>
+            <p id="messageContent"></p>
+            <button onclick="hideMessage()">Close</button>
+        </div>
+        
+        <div id="proposal" class="proposal">
+            <h2>Anshika Chetwani</h2>
+            <p>From the moment you said "I love you" at 3:23 PM on June 10, 2025, my life changed forever.</p>
+            <p>You are the most beautiful, caring, and wonderful person I've ever known.</p>
+            <p>As we celebrate your 18th birthday and begin our lives together, I have one important question:</p>
+            <h2>Will you marry me?</h2>
+            <div>
+                <button class="yes-btn" onclick="answerYes()">YES!</button>
+                <button class="no-btn" onclick="answerNo()">Not Yet</button>
+            </div>
+        </div>
+        
+        <footer>
+            <p>Created with <span class="heart">❤</span> for Anshika - My whole life, my everything</p>
+        </footer>
+    </div>
+    
+    <script>
+        const messages = [
+            {
+                title: "Our First Meeting",
+                content: "I'll never forget the first time I saw you. Your presence lit up the room, and I knew from that moment that you were someone special. The way you carried yourself with such grace and confidence captivated me completely."
+            },
+            {
+                title: "Your Beautiful Smile",
+                content: "Your smile is my favorite thing in the world. It has the power to brighten my darkest days and make everything seem right. Every time you smile at me, I fall in love with you all over again."
+            },
+            {
+                title: "The Day You Said 'I Love You'",
+                content: "June 10, 2025 at 3:23 PM - a moment etched in my heart forever. When you first said those three words, my world stopped. It was the most beautiful moment of my life, and I promise to cherish those words every day."
+            },
+            {
+                title: "Your Caring Heart",
+                content: "Your kindness and compassion amaze me every day. The way you care for others, the way you understand without judging, the way you love so completely - these are the qualities that make you the most wonderful person I know."
+            },
+            {
+                title: "Our Future Together",
+                content: "As we stand at the beginning of your adult life and our journey together, I can't wait to create countless more memories with you. I promise to love you, support you, and be by your side through every chapter of our lives."
+            }
+        ];
+        
+        function showMessage(index) {
+            const message = messages[index - 1];
+            document.getElementById('messageTitle').textContent = message.title;
+            document.getElementById('messageContent').textContent = message.content;
+            document.getElementById('specialMessage').style.display = 'block';
+            document.getElementById('proposal').style.display = 'none';
+        }
+        
+        function hideMessage() {
+            document.getElementById('specialMessage').style.display = 'none';
+        }
+        
+        function showProposal() {
+            document.getElementById('proposal').style.display = 'block';
+            document.getElementById('specialMessage').style.display = 'none';
+        }
+        
+        function answerYes() {
+            alert("I'm the happiest person in the world! I promise to love you and cherish you every day of our lives together. ❤");
+            document.getElementById('proposal').innerHTML = `
+                <h2>Thank You, My Love!</h2>
+                <p>You've made me the luckiest person alive by saying yes!</p>
+                <p>I vow to spend the rest of my life making you as happy as you've made me.</p>
+                <div style="font-size: 3em;">❤</div>
+            `;
+        }
+        
+        function answerNo() {
+            alert("I understand, my love. I'll keep loving you and asking until the time is right. ❤");
+            document.getElementById('proposal').style.display = 'none';
+        }
+        
+        // Display a welcome message when the page loads
+        window.onload = function() {
+            setTimeout(function() {
+                alert("Welcome to Anshika's Digital Library, my love. This is my gift to you on your 18th birthday. Every book contains a piece of my heart. I love you more than words can express.");
+            }, 1000);
+        };
+    </script>
+</body>
+</html>
